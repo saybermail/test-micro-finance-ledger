@@ -1,0 +1,1339 @@
+<!DOCTYPE html><html lang="en" style="color-scheme:light"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Micro-Finance Ledger</title>
+  <meta name="claude:search" content="A micro-finance account statement generator that builds a balanced six-month ledger from an opening and a target closing balance. Edit any cell inline and running balances recalculate; import CSV, XLSX or a photo of a statement; export a formula workbook or an A4 portrait PDF statement. Looks like a bank account statement with a blue serif letterhead and a bordered transaction table.">
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'success': '#15803D',
+        'on-success': '#FFFFFF',
+        'success-container': '#DCFCE7',
+        'on-success-container': '#14532D',
+        'light-primary': '#0037B0',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#1D4ED8',
+        'light-on-primary-container': '#CAD3FF',
+        'light-secondary': '#5D5B7D',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#DAD6FE',
+        'light-on-secondary-container': '#5E5B7E',
+        'light-tertiary': '#7F2500',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#A73400',
+        'light-on-tertiary-container': '#FFC9B7',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#FAF8FF',
+        'light-on-background': '#191B23',
+        'light-surface': '#FAF8FF',
+        'light-surface-dim': '#D8D9E5',
+        'light-surface-bright': '#FAF8FF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F2F3FE',
+        'light-surface-container': '#ECEDF9',
+        'light-surface-container-high': '#E7E7F3',
+        'light-surface-container-highest': '#E1E2ED',
+        'light-on-surface': '#191B23',
+        'light-surface-variant': '#E0E1F4',
+        'light-on-surface-variant': '#434655',
+        'light-outline': '#747686',
+        'light-outline-variant': '#C4C5D7',
+        'light-inverse-surface': '#2E3039',
+        'light-inverse-on-surface': '#EFF0FC',
+        'light-inverse-primary': '#B7C4FF',
+        'light-shadow': '#000000',
+        'light-scrim': '#000000',
+        'dark-primary': '#B7C4FF',
+        'dark-on-primary': '#002682',
+        'dark-primary-container': '#1D4ED8',
+        'dark-on-primary-container': '#CAD3FF',
+        'dark-secondary': '#C6C2EA',
+        'dark-on-secondary': '#2F2D4C',
+        'dark-secondary-container': '#4A4869',
+        'dark-on-secondary-container': '#BCB8DF',
+        'dark-tertiary': '#FFB59C',
+        'dark-on-tertiary': '#5C1900',
+        'dark-tertiary-container': '#A73400',
+        'dark-on-tertiary-container': '#FFC9B7',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#11131B',
+        'dark-on-background': '#E1E2ED',
+        'dark-surface': '#11131B',
+        'dark-surface-dim': '#11131B',
+        'dark-surface-bright': '#363942',
+        'dark-surface-container-lowest': '#0B0E16',
+        'dark-surface-container-low': '#191B23',
+        'dark-surface-container': '#1D1F28',
+        'dark-surface-container-high': '#272A32',
+        'dark-surface-container-highest': '#32343D',
+        'dark-on-surface': '#E1E2ED',
+        'dark-surface-variant': '#434655',
+        'dark-on-surface-variant': '#C4C5D7',
+        'dark-outline': '#8E90A0',
+        'dark-outline-variant': '#434655',
+        'dark-inverse-surface': '#E1E2ED',
+        'dark-inverse-on-surface': '#2E3039',
+        'dark-inverse-primary': '#2151DA',
+        'dark-shadow': '#000000',
+        'dark-scrim': '#000000',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '40px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Caladea"', 'sans-serif'],
+        'headline': ['"Caladea"', 'sans-serif'],
+        'title': ['"Manrope"', 'sans-serif'],
+        'body': ['"Manrope"', 'sans-serif'],
+        'label': ['"Manrope"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '46px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['32px', { lineHeight: '38px', letterSpacing: '-0.2px', fontWeight: '400' }],
+        'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '-0.1px', fontWeight: '700' }],
+        'title-md': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.6px', fontWeight: '700' }],
+        'mono-lg': ['26px', { lineHeight: '32px', letterSpacing: '-0.3px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Caladea:wght@400;700&amp;family=Manrope:wght@400;500;600;700&amp;family=Spline+Sans+Mono:wght@400;500;600&amp;family=Tinos:ital,wght@0,400;0,700;1,400&amp;family=Arimo:wght@400;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block; width: 1em; height: 1em; line-height: 1 !important;
+      box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+    /* A4 portrait statement: 794 x 1123 px = 210 x 297 mm at 96 dpi, styled after the bank's printed statement */
+    .a4{width:794px;min-height:1123px;flex:none;margin:0 auto;background:#fff;color:#000;padding:22px 26px 28px 40px;font:9.6px/1.25 Arimo,Arial,sans-serif;box-sizing:border-box}
+    .a4.fix{height:1123px;overflow:hidden}
+    .a4 .lg{margin:2px 0 0;text-align:center}
+    .a4 .lg img{display:inline-block;max-height:48px;max-width:260px;object-fit:contain}
+    .a4 .org{font:700 27px/1.1 Tinos,'Times New Roman',serif;color:#1C2B8F;text-align:center;text-transform:uppercase;margin-top:2px}
+    .a4 .br{font:400 21px/1.2 Tinos,'Times New Roman',serif;color:#1C2B8F;text-align:center;text-transform:uppercase;margin-top:6px}
+    .a4 hr{border:0;border-top:2px solid #000;margin:24px 0 0}
+    .a4 .ttl{font:italic 400 21px/1.2 Tinos,'Times New Roman',serif;text-align:center;margin-top:46px}
+    .a4 .who{font:400 14px/1.24 Tinos,'Times New Roman',serif;margin-top:2px}
+    .a4 .per{font:700 11.4px/1.3 Arimo,Arial,sans-serif;margin:38px 0 0 13px}
+    .a4 .per span{margin-left:10px}
+    .a4 .acct{display:grid;grid-template-columns:94px 221px 1fr;margin-top:18px;font:400 13.4px/1.45 Tinos,'Times New Roman',serif}
+    .a4 .acct b{background:#E4E6F5;text-align:right;padding-right:4px;font-size:12.6px}
+    .a4 .acct span{padding-left:4px;white-space:nowrap;overflow:hidden}
+    .a4 .acct .nm{text-transform:uppercase;font-size:13px}
+    .a4 table{width:100%;table-layout:fixed;border-collapse:collapse;border:2px solid #000;margin-top:13px}
+    .a4 th{font-weight:700;font-size:10.8px;line-height:1.2;border:1px solid #000;border-bottom:2px solid #000;padding:4px 2px;text-align:center}
+    .a4 td{border:1px solid #000;padding:2px;height:21px;vertical-align:middle;overflow-wrap:anywhere}
+    .a4 td.d{white-space:nowrap}
+    .a4 td.rf{text-align:center;word-break:break-all}
+    .a4 td.nr{text-align:center;font-size:8.8px}
+    .a4 td.pt{text-align:center}
+    .a4 td.n{text-align:right;white-space:nowrap}
+    .a4 td.tint{background:#E6EEFA}
+    .a4 tfoot td{border-top:2px solid #000;font-weight:700;font-size:10.6px;padding:5px 2px}
+    .a4 tfoot td.cf{text-align:left;font:700 12.4px Tinos,'Times New Roman',serif}
+    .a4 [contenteditable]{display:block;min-height:1.1em;border-radius:2px;outline:none;cursor:text}
+    .a4 [contenteditable]:hover{background:#F2F3FE}
+    .a4 [contenteditable]:focus{background:#FFF8D6;box-shadow:0 0 0 2px #0037B0}
+    #pdf-pages-container .a4{box-shadow:0 6px 24px rgba(25,27,35,.18)}
+    @media (max-width:640px){header button span[data-design-text-token]{display:none}}
+    @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+    @page { size: A4 portrait; margin: 12mm; }
+    @media print {
+      body.pdf-preview-open #app-shell,
+      body.pdf-preview-open #toast,
+      .no-print { display: none !important; }
+      #pdf-preview-modal {
+        position: static !important;
+        inset: auto !important;
+        background: transparent !important;
+        overflow: visible !important;
+        padding: 0 !important;
+      }
+      #pdf-pages-container {
+        padding: 0 !important;
+        gap: 0 !important;
+      }
+      .pdf-page-sheet {
+        box-shadow: none !important;
+        border: none !important;
+        min-height: auto !important;
+        break-after: page;
+        page-break-after: always;
+      }
+      .pdf-page-sheet:last-child {
+        break-after: auto;
+        page-break-after: auto;
+      }
+    }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div id="app-shell" class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Top App Shell -->
+    <header class="sticky top-0 z-20 bg-light-surface-container-lowest border-b border-light-outline-variant">
+      <div class="max-w-7xl mx-auto px-page-margin h-16 flex items-center justify-between gap-gutter-md">
+        <div class="flex items-center gap-3">
+          <div class="w-9 h-9 rounded-DEFAULT bg-light-primary text-light-on-primary flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">account_balance_wallet</span>
+          </div>
+          <div class="flex flex-col">
+            <span data-design-text-token="label-sm" class="text-label-sm font-label uppercase text-light-on-surface-variant">Field Operations · FY26</span>
+            <span data-design-text-token="title-md" class="text-title-md font-title text-light-on-surface leading-tight">Micro-Finance Ledger</span>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-gutter-sm">
+          <button type="button" id="toggle-template-btn" aria-expanded="true" aria-controls="template-drawer" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center justify-center gap-2 px-3.5 py-2 rounded-DEFAULT bg-light-surface-container-low text-light-on-surface border border-light-outline-variant hover:bg-light-surface-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-[18px] text-light-on-surface-variant" aria-hidden="true">dashboard_customize</span>
+            <span data-design-text-token="label-md" class="text-label-md font-label">Template</span>
+          </button>
+
+          <button type="button" id="toggle-seed-btn" aria-expanded="false" aria-controls="seed-drawer" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center justify-center gap-2 px-3.5 py-2 rounded-DEFAULT bg-light-surface-container-low text-light-on-surface border border-light-outline-variant hover:bg-light-surface-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-[18px] text-light-on-surface-variant" aria-hidden="true">tune</span>
+            <span data-design-text-token="label-md" class="text-label-md font-label">Seed &amp; Demo</span>
+          </button>
+
+          <button type="button" id="import-btn" title="Import CSV, XLSX or a photo of a statement" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center justify-center gap-2 px-3.5 py-2 rounded-DEFAULT bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant hover:bg-light-surface-container-low focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-[18px] text-light-on-surface-variant" aria-hidden="true">upload</span>
+            <span data-design-text-token="label-md" class="text-label-md font-label">Import</span>
+          </button>
+          <input id="import-file" type="file" accept=".csv,.xlsx,.xls,image/*" hidden>
+
+          <button type="button" id="export-workbook-btn" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="inline-flex items-center justify-center gap-2 px-4 py-2 rounded-DEFAULT bg-light-primary text-light-on-primary hover:bg-light-primary-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">download</span>
+            <span data-design-text-token="label-md" class="text-label-md font-label">Export workbook</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-1 max-w-7xl w-full mx-auto px-page-margin pt-gutter-lg pb-24 flex flex-col gap-gutter-lg">
+
+      <!-- Hero & Period Controls Row -->
+      <section class="flex flex-col gap-gutter-md">
+        <div class="flex flex-wrap items-end justify-between gap-gutter-md">
+          <div class="flex flex-col gap-2">
+            <span data-design-text-token="label-sm" class="text-label-sm font-label uppercase text-light-on-surface-variant">Reporting Period</span>
+            <div class="flex flex-wrap items-center gap-gutter-sm">
+              <button type="button" id="upload-sheet-image-btn" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-md bg-light-primary text-light-on-primary hover:bg-light-primary-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary focus-visible:ring-offset-2 active:scale-[0.99] transition-colors duration-state-change ease-state-change">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">add_photo_alternate</span>
+                <span id="upload-sheet-image-label" data-design-text-token="label-lg" class="text-label-lg font-label">Upload Image</span>
+              </button>
+              <div id="sheet-image-chip" hidden class="inline-flex items-center gap-2 px-2.5 py-1.5 rounded-DEFAULT bg-light-surface-container-low border border-light-outline-variant">
+                <img id="sheet-image-thumb" alt="Sheet image thumbnail" class="h-8 w-8 rounded-sm object-cover bg-light-surface-container-lowest">
+                <span data-design-text-token="body-sm" class="text-body-sm text-light-on-surface-variant whitespace-nowrap">On every sheet</span>
+                <button type="button" id="remove-sheet-image-btn" aria-label="Remove image from all sheets" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" class="inline-flex items-center justify-center w-6 h-6 rounded-sm text-light-on-surface-variant hover:text-light-error hover:bg-light-surface-container shrink-0">
+                  <span class="material-symbols-outlined text-[16px]" aria-hidden="true">close</span>
+                </button>
+              </div>
+              <input id="sheet-image-file" type="file" accept="image/*" hidden>
+            </div>
+          </div>
+
+          <!-- Live Target Pill -->
+          <div class="inline-flex items-center gap-3 px-4 py-2.5 rounded-md bg-light-surface-container-low border border-light-outline-variant">
+            <span id="recon-icon" class="material-symbols-outlined text-[18px] text-success shrink-0" aria-hidden="true">check_circle</span>
+            <div class="flex flex-col">
+              <span data-design-text-token="label-sm" class="text-label-sm font-label uppercase text-light-on-surface-variant">Reconciliation Target</span>
+              <span data-design-text-token="body-sm" class="text-body-sm text-light-on-surface">
+                Opens <span id="pill-open" class="font-mono font-semibold tabular-nums"></span> · <span id="pill-month">Oct</span> close <span id="pill-target" class="font-mono font-semibold tabular-nums"></span>
+              </span>
+              <span id="recon-text" class="text-body-sm text-success"></span>
+            </div>
+            <button type="button" id="restore-demo-top-btn" class="ml-2 px-2.5 py-1 rounded-DEFAULT bg-light-surface-container-lowest border border-light-outline-variant text-label-md text-light-primary hover:bg-light-surface-container transition-colors duration-state-change ease-state-change">
+              <span data-design-text-token="label-md">Restore</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Collapsible Seed Pools & Demo Settings Panel (Collapsed by default) -->
+        <div id="seed-drawer" hidden class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-5 flex flex-col gap-4">
+          <div class="flex items-center justify-between gap-4 border-b border-light-outline-variant pb-3">
+            <div class="flex items-center gap-2">
+              <span class="material-symbols-outlined text-[18px] text-light-primary" aria-hidden="true">database</span>
+              <h2 data-design-text-token="title-md" class="text-title-md text-light-on-surface">Seed Pools &amp; Demo Configuration</h2>
+              <span data-design-text-token="body-sm" class="text-body-sm text-light-on-surface-variant">Edit items inline · linked to table columns &amp; generator</span>
+            </div>
+            <button type="button" id="close-seed-btn" aria-label="Close seed configuration" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" class="inline-flex items-center justify-center w-8 h-8 rounded-DEFAULT bg-light-surface-container-low text-light-on-surface-variant hover:text-light-on-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">close</span>
+            </button>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-md">
+            <!-- Particulars Pool -> Particulars Column -->
+            <div class="flex flex-col gap-2 p-3 rounded-DEFAULT bg-light-surface-container-low border border-light-outline-variant">
+              <div class="flex items-center justify-between gap-2">
+                <div class="flex flex-col">
+                  <span data-design-text-token="label-sm" class="text-label-sm font-label uppercase text-light-on-surface">Particulars Pool</span>
+                  <span data-design-text-token="body-sm" class="text-body-sm text-light-primary">→ Particulars column</span>
+                </div>
+                <button type="button" data-apply-pool="particulars" class="px-2.5 py-1 rounded-DEFAULT bg-light-surface-container-lowest border border-light-outline-variant text-label-sm font-label text-light-on-surface hover:bg-light-surface-container transition-colors duration-state-change ease-state-change">
+                  Apply
+                </button>
+              </div>
+              <div id="pool-list-particulars" class="flex flex-col gap-1.5"></div>
+              <div class="flex items-center gap-1.5 pt-1 border-t border-light-outline-variant">
+                <input id="add-pool-particulars" type="text" placeholder="Add particulars item..." class="flex-1 min-w-0 rounded-DEFAULT border-light-outline-variant bg-light-surface-container-lowest text-body-sm text-light-on-surface py-1 px-2 focus:border-light-primary focus:ring-light-primary">
+                <button type="button" data-add-pool="particulars" class="px-2.5 py-1 rounded-DEFAULT bg-light-primary text-light-on-primary text-label-sm font-label hover:bg-light-primary-container">
+                  Add
+                </button>
+              </div>
+            </div>
+
+            <!-- Narrative Pool -> Narrative Column -->
+            <div class="flex flex-col gap-2 p-3 rounded-DEFAULT bg-light-surface-container-low border border-light-outline-variant">
+              <div class="flex items-center justify-between gap-2">
+                <div class="flex flex-col">
+                  <span data-design-text-token="label-sm" class="text-label-sm font-label uppercase text-light-on-surface">Narrative Pool</span>
+                  <span data-design-text-token="body-sm" class="text-body-sm text-light-primary">→ Narrative column</span>
+                </div>
+                <button type="button" data-apply-pool="narrative" class="px-2.5 py-1 rounded-DEFAULT bg-light-surface-container-lowest border border-light-outline-variant text-label-sm font-label text-light-on-surface hover:bg-light-surface-container transition-colors duration-state-change ease-state-change">
+                  Apply
+                </button>
+              </div>
+              <div id="pool-list-narrative" class="flex flex-col gap-1.5"></div>
+              <div class="flex items-center gap-1.5 pt-1 border-t border-light-outline-variant">
+                <input id="add-pool-narrative" type="text" placeholder="Add narrative item..." class="flex-1 min-w-0 rounded-DEFAULT border-light-outline-variant bg-light-surface-container-lowest text-body-sm text-light-on-surface py-1 px-2 focus:border-light-primary focus:ring-light-primary">
+                <button type="button" data-add-pool="narrative" class="px-2.5 py-1 rounded-DEFAULT bg-light-primary text-light-on-primary text-label-sm font-label hover:bg-light-primary-container">
+                  Add
+                </button>
+              </div>
+            </div>
+
+            <!-- Sender / Receiver Pool -> Sender/Receiver Column -->
+            <div class="flex flex-col gap-2 p-3 rounded-DEFAULT bg-light-surface-container-low border border-light-outline-variant">
+              <div class="flex items-center justify-between gap-2">
+                <div class="flex flex-col">
+                  <span data-design-text-token="label-sm" class="text-label-sm font-label uppercase text-light-on-surface">Sender / Receiver Pool</span>
+                  <span data-design-text-token="body-sm" class="text-body-sm text-light-primary">→ Sender / Receiver column</span>
+                </div>
+                <button type="button" data-apply-pool="party" class="px-2.5 py-1 rounded-DEFAULT bg-light-surface-container-lowest border border-light-outline-variant text-label-sm font-label text-light-on-surface hover:bg-light-surface-container transition-colors duration-state-change ease-state-change">
+                  Apply
+                </button>
+              </div>
+              <div id="pool-list-party" class="flex flex-col gap-1.5"></div>
+              <div class="flex items-center gap-1.5 pt-1 border-t border-light-outline-variant">
+                <input id="add-pool-party" type="text" placeholder="Add sender / receiver..." class="flex-1 min-w-0 rounded-DEFAULT border-light-outline-variant bg-light-surface-container-lowest text-body-sm text-light-on-surface py-1 px-2 focus:border-light-primary focus:ring-light-primary">
+                <button type="button" data-add-pool="party" class="px-2.5 py-1 rounded-DEFAULT bg-light-primary text-light-on-primary text-label-sm font-label hover:bg-light-primary-container">
+                  Add
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Template Customization Panel -->
+        <div id="template-drawer" class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-5 flex flex-col gap-4">
+          <div class="flex items-center justify-between gap-4 border-b border-light-outline-variant pb-3">
+            <div class="flex items-center gap-2">
+              <span class="material-symbols-outlined text-[18px] text-light-primary" aria-hidden="true">dashboard_customize</span>
+              <h2 data-design-text-token="title-md" class="text-title-md text-light-on-surface">Template Customization</h2>
+              <span data-design-text-token="body-sm" class="text-body-sm text-light-on-surface-variant">Applies to all monthly statement sheets</span>
+            </div>
+            <button type="button" id="close-template-btn" aria-label="Close template customization" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" class="inline-flex items-center justify-center w-8 h-8 rounded-DEFAULT bg-light-surface-container-low text-light-on-surface-variant hover:text-light-on-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">close</span>
+            </button>
+          </div>
+
+          <div class="grid grid-cols-2 md:grid-cols-12 gap-gutter-md items-end">
+            <div class="md:col-span-3 flex flex-col gap-1.5">
+              <label for="tpl-org-name" data-design-text-token="label-sm" class="text-label-sm font-label uppercase text-light-on-surface-variant">Institution Name</label>
+              <input id="tpl-org-name" type="text" value="MICRO-FINANCE TEST LTD" class="w-full rounded-DEFAULT border-light-outline-variant bg-light-surface-container-low text-body-sm font-semibold text-light-on-surface focus:border-light-primary focus:ring-light-primary py-1.5 px-2.5">
+            </div>
+            <div class="md:col-span-3 flex flex-col gap-1.5">
+              <label for="tpl-stmt-title" data-design-text-token="label-sm" class="text-label-sm font-label uppercase text-light-on-surface-variant">Statement Title</label>
+              <input id="tpl-stmt-title" type="text" value="Account Statement" class="w-full rounded-DEFAULT border-light-outline-variant bg-light-surface-container-low text-body-sm font-semibold text-light-on-surface focus:border-light-primary focus:ring-light-primary py-1.5 px-2.5">
+            </div>
+            <div class="md:col-span-2 flex flex-col gap-1.5">
+              <label for="tpl-currency" data-design-text-token="label-sm" class="text-label-sm font-label uppercase text-light-on-surface-variant">Currency</label>
+              <input id="tpl-currency" type="text" value="ETB" class="w-full rounded-DEFAULT border-light-outline-variant bg-light-surface-container-low font-mono text-body-sm font-semibold text-light-on-surface focus:border-light-primary focus:ring-light-primary py-1.5 px-2.5">
+            </div>
+            <div class="md:col-span-2 flex flex-col gap-1.5">
+              <label for="tpl-account-type" data-design-text-token="label-sm" class="text-label-sm font-label uppercase text-light-on-surface-variant">Account Type</label>
+              <input id="tpl-account-type" type="text" value="Saving Account" class="w-full rounded-DEFAULT border-light-outline-variant bg-light-surface-container-low text-body-sm font-semibold text-light-on-surface focus:border-light-primary focus:ring-light-primary py-1.5 px-2.5">
+            </div>
+            <div class="md:col-span-2 flex flex-col gap-2 pb-1">
+              <label class="inline-flex items-center gap-2 cursor-pointer text-body-sm text-light-on-surface">
+                <input id="tpl-tint-balances" type="checkbox" checked class="rounded-sm border-light-outline text-light-primary focus:ring-light-primary">
+                <span>Tint Balances</span>
+              </label>
+              <label class="inline-flex items-center gap-2 cursor-pointer text-body-sm text-light-on-surface">
+                <input id="tpl-show-branch" type="checkbox" checked class="rounded-sm border-light-outline text-light-primary focus:ring-light-primary">
+                <span>Show Branch</span>
+              </label>
+            </div>
+          </div>
+        </div>
+
+        <!-- Period Controls & KPI Strip -->
+        <div class="grid grid-cols-2 md:grid-cols-12 gap-gutter-md items-stretch">
+          <!-- Start Month -->
+          <div class="md:col-span-2 bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-4 flex flex-col justify-between gap-2">
+            <label for="start-month" data-design-text-token="label-sm" class="text-label-sm font-label uppercase text-light-on-surface-variant">Start Month</label>
+            <select id="start-month" class="w-full rounded-DEFAULT border-light-outline-variant bg-light-surface-container-low text-body-md font-semibold text-light-on-surface focus:border-light-primary focus:ring-light-primary py-1.5 px-2.5">
+              <option value="0" selected>May 2026</option>
+              <option value="1">June 2026</option>
+              <option value="2">July 2026</option>
+              <option value="3">August 2026</option>
+              <option value="4">September 2026</option>
+              <option value="5">October 2026</option>
+              <option value="6">November 2026</option>
+              <option value="7">December 2026</option>
+              <option value="8">January 2027</option>
+              <option value="9">February 2027</option>
+              <option value="10">March 2027</option>
+              <option value="11">April 2027</option>
+              <option value="12">May 2027</option>
+              <option value="13">June 2027</option>
+              <option value="14">July 2027</option>
+              <option value="15">August 2027</option>
+              <option value="16">September 2027</option>
+              <option value="17">October 2027</option>
+              <option value="18">November 2027</option>
+              <option value="19">December 2027</option>
+            </select>
+          </div>
+
+          <!-- End Month -->
+          <div class="md:col-span-2 bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-4 flex flex-col justify-between gap-2">
+            <label for="end-month" data-design-text-token="label-sm" class="text-label-sm font-label uppercase text-light-on-surface-variant">End Month</label>
+            <select id="end-month" class="w-full rounded-DEFAULT border-light-outline-variant bg-light-surface-container-low text-body-md font-semibold text-light-on-surface focus:border-light-primary focus:ring-light-primary py-1.5 px-2.5">
+              <option value="0">May 2026</option>
+              <option value="1">June 2026</option>
+              <option value="2">July 2026</option>
+              <option value="3">August 2026</option>
+              <option value="4">September 2026</option>
+              <option value="5">October 2026</option>
+              <option value="6">November 2026</option>
+              <option value="7">December 2026</option>
+              <option value="8">January 2027</option>
+              <option value="9">February 2027</option>
+              <option value="10">March 2027</option>
+              <option value="11">April 2027</option>
+              <option value="12">May 2027</option>
+              <option value="13">June 2027</option>
+              <option value="14">July 2027</option>
+              <option value="15">August 2027</option>
+              <option value="16">September 2027</option>
+              <option value="17">October 2027</option>
+              <option value="18">November 2027</option>
+              <option value="19" selected>December 2027</option>
+            </select>
+          </div>
+
+          <!-- Days / Month Slider -->
+          <div class="md:col-span-2 bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-4 flex flex-col justify-between gap-2">
+            <div class="flex items-center justify-between gap-2">
+              <label for="days-slider" data-design-text-token="label-sm" class="text-label-sm font-label uppercase text-light-on-surface-variant">Entries / Month</label>
+              <span id="days-value" data-design-text-token="mono-md" class="font-mono text-mono-md font-semibold text-light-primary tabular-nums">17</span>
+            </div>
+            <input id="days-slider" type="range" min="8" max="26" value="17" class="w-full accent-light-primary cursor-pointer">
+          </div>
+
+          <!-- Opening Balance Input -->
+          <div class="md:col-span-2 bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-4 flex flex-col justify-between gap-2">
+            <label for="input-opening-balance" data-design-text-token="label-sm" class="text-label-sm font-label uppercase text-light-on-surface-variant">Opening Balance</label>
+            <input id="input-opening-balance" type="text" inputmode="decimal" value="" class="w-full rounded-DEFAULT border-light-outline-variant bg-light-surface-container-low font-mono text-title-md font-semibold text-light-on-surface tabular-nums focus:border-light-primary focus:ring-light-primary py-1.5 px-2.5">
+          </div>
+
+          <!-- Closing Balance Input -->
+          <div class="md:col-span-2 bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-4 flex flex-col justify-between gap-2">
+            <label for="input-closing-balance" data-design-text-token="label-sm" class="text-label-sm font-label uppercase text-light-on-surface-variant">Target Closing</label>
+            <input id="input-closing-balance" type="text" inputmode="decimal" value="" class="w-full rounded-DEFAULT border-light-outline-variant bg-light-surface-container-low font-mono text-title-md font-semibold text-light-primary tabular-nums focus:border-light-primary focus:ring-light-primary py-1.5 px-2.5">
+          </div>
+
+          <!-- Primary Generate CTA -->
+          <div class="col-span-2 flex min-h-[56px]">
+            <button type="button" id="generate-ledger-btn" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="w-full h-full inline-flex items-center justify-center gap-2 px-4 py-3 rounded-md bg-light-primary text-light-on-primary hover:bg-light-primary-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary focus-visible:ring-offset-2 active:scale-[0.99] transition-colors duration-state-change ease-state-change">
+              <span data-design-text-token="label-lg" class="text-label-lg font-label">Generate Ledger</span>
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span>
+            </button>
+          </div>
+        </div>
+        <!-- Statement Holder Details (Drives Constant Sheet Header) -->
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-gutter-md bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-4">
+          <div class="flex flex-col gap-1.5">
+            <label for="input-customer-name" data-design-text-token="label-sm" class="text-label-sm font-label uppercase text-light-on-surface-variant">Customer Name</label>
+            <input id="input-customer-name" type="text" value="WONDIMU ABRIHAM ANSEBO" class="w-full rounded-DEFAULT border-light-outline-variant bg-light-surface-container-low text-body-sm font-semibold text-light-on-surface focus:border-light-primary focus:ring-light-primary py-1.5 px-2.5">
+          </div>
+          <div class="flex flex-col gap-1.5">
+            <label for="input-branch-name" data-design-text-token="label-sm" class="text-label-sm font-label uppercase text-light-on-surface-variant">Branch Name</label>
+            <input id="input-branch-name" type="text" value="TEST BRANCH" class="w-full rounded-DEFAULT border-light-outline-variant bg-light-surface-container-low text-body-sm font-semibold text-light-on-surface focus:border-light-primary focus:ring-light-primary py-1.5 px-2.5">
+          </div>
+          <div class="flex flex-col gap-1.5">
+            <label for="input-city" data-design-text-token="label-sm" class="text-label-sm font-label uppercase text-light-on-surface-variant">City</label>
+            <input id="input-city" type="text" value="Addis Ababa" class="w-full rounded-DEFAULT border-light-outline-variant bg-light-surface-container-low text-body-sm font-semibold text-light-on-surface focus:border-light-primary focus:ring-light-primary py-1.5 px-2.5">
+          </div>
+          <div class="flex flex-col gap-1.5">
+            <label for="input-account-number" data-design-text-token="label-sm" class="text-label-sm font-label uppercase text-light-on-surface-variant">Account Number</label>
+            <input id="input-account-number" type="text" value="1000xxxxxxxxx" class="w-full rounded-DEFAULT border-light-outline-variant bg-light-surface-container-low font-mono text-body-sm font-semibold text-light-on-surface tabular-nums focus:border-light-primary focus:ring-light-primary py-1.5 px-2.5">
+          </div>
+        </div>
+
+        <!-- Live month figures -->
+        <div class="grid grid-cols-2 md:grid-cols-5 gap-gutter-md">
+          <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-4 flex flex-col gap-1"><span class="text-label-sm font-label uppercase text-light-on-surface-variant">Balance B/F</span><span id="kpi-open" class="font-mono text-title-md font-semibold tabular-nums"></span></div>
+          <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-4 flex flex-col gap-1"><span class="text-label-sm font-label uppercase text-light-on-surface-variant">Credits</span><span id="kpi-cr" class="font-mono text-title-md font-semibold tabular-nums text-success"></span></div>
+          <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-4 flex flex-col gap-1"><span class="text-label-sm font-label uppercase text-light-on-surface-variant">Debits</span><span id="kpi-dr" class="font-mono text-title-md font-semibold tabular-nums text-light-error"></span></div>
+          <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-4 flex flex-col gap-1"><span class="text-label-sm font-label uppercase text-light-on-surface-variant">Balance C/F</span><span id="kpi-close" class="font-mono text-title-md font-semibold tabular-nums text-light-primary"></span></div>
+          <div class="col-span-2 md:col-span-1 bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-4 flex flex-col gap-1"><span id="kpi-var-label" class="text-label-sm font-label uppercase text-light-on-surface-variant">Close vs target</span><span id="kpi-var" class="font-mono text-title-md font-semibold tabular-nums"></span></div>
+        </div>
+      </section>
+
+      <!-- Ledger Table Section -->
+      <section class="flex flex-col gap-gutter-sm">
+        <!-- Section Header + Search -->
+        <div class="flex flex-wrap items-center justify-between gap-gutter-md">
+          <div class="flex items-baseline gap-3">
+            <h2 data-design-text-token="title-lg" class="text-title-lg font-title text-light-on-surface">Transactions</h2>
+            <span id="entry-count" data-design-text-token="body-sm" class="px-2.5 py-0.5 rounded-full bg-light-surface-container text-body-sm text-light-on-surface-variant tabular-nums">0 entries</span>
+            <span data-design-text-token="body-sm" class="px-2.5 py-0.5 rounded-full bg-light-surface-container-low border border-light-outline-variant text-body-sm text-light-on-surface-variant">A4 Portrait · 210 × 297 mm</span>
+            <span data-design-text-token="body-sm" class="text-body-sm text-light-on-surface-variant">Click any cell to edit</span>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-gutter-sm">
+            <button type="button" id="add-row-btn" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-DEFAULT bg-light-surface-container-lowest border border-light-outline-variant text-label-md font-label text-light-on-surface hover:bg-light-surface-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+              <span class="material-symbols-outlined text-[16px] text-light-primary" aria-hidden="true">add</span><span>Add entry</span>
+            </button>
+            <button type="button" id="balance-btn" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-DEFAULT bg-light-surface-container-lowest border border-light-outline-variant text-label-md font-label text-light-on-surface hover:bg-light-surface-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+              <span class="material-symbols-outlined text-[16px] text-success" aria-hidden="true">balance</span><span>Balance to target</span>
+            </button>
+            <button type="button" id="open-pdf-preview-top-btn" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-DEFAULT bg-light-surface-container-lowest border border-light-outline-variant text-label-md font-label text-light-on-surface hover:bg-light-surface-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary transition-colors duration-state-change ease-state-change">
+              <span class="material-symbols-outlined text-[16px] text-light-primary" aria-hidden="true">picture_as_pdf</span>
+              <span>PDF Export View</span>
+            </button>
+            <div class="relative w-full sm:w-64">
+              <span class="material-symbols-outlined text-[18px] text-light-on-surface-variant absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" aria-hidden="true">search</span>
+              <input id="search-input" type="search" placeholder="Filter reference or party..." class="w-full pl-9 pr-3 py-1.5 rounded-DEFAULT bg-light-surface-container-lowest border border-light-outline-variant text-body-sm text-light-on-surface placeholder:text-light-on-surface-variant focus:border-light-primary focus:ring-light-primary">
+            </div>
+          </div>
+        </div>
+
+        <!-- Month Tabs -->
+        <div data-component-id="tabs-horizontal" data-component-type="tabs" data-component-variant="horizontal" class="w-full">
+          <div id="month-tablist" role="tablist" aria-label="Reporting months" class="flex items-center gap-1 overflow-x-auto border-b border-light-outline-variant pb-px">
+            <!-- Tabs rendered by JS -->
+          </div>
+        </div>
+
+        <!-- Contextual Seed Pool Quick-Pick Bar (shown when editing Particulars, Narrative, or Sender/Receiver) -->
+        <div id="pool-quickpick-bar" hidden class="w-full max-w-[794px] mx-auto px-3 py-2 rounded-DEFAULT bg-light-surface-container-low border border-light-outline-variant flex flex-wrap items-center gap-2">
+          <span id="pool-quickpick-label" data-design-text-token="label-sm" class="text-label-sm font-label uppercase text-light-primary shrink-0">Pool Suggestions:</span>
+          <div id="pool-quickpick-chips" class="flex flex-wrap items-center gap-1.5"></div>
+          <button type="button" id="delete-row-btn" class="ml-auto inline-flex items-center gap-1 px-2 py-0.5 rounded-full border border-light-outline-variant bg-light-surface-container-lowest text-body-sm text-light-error hover:border-light-error"><span class="material-symbols-outlined text-[16px]" aria-hidden="true">delete</span>Delete row</button>
+        </div>
+
+        <!-- Interactive Ledger (A4 Portrait Sheet, 794 x 1123 px) -->
+        <div class="w-full overflow-x-auto pb-2">
+          <div id="sheet-host" data-component-id="table-interactive" class="w-[794px] mx-auto border border-light-outline-variant shadow-sm"></div>
+        </div>
+      </section>
+
+      <!-- Streamlined Bottom Reconciliation & Export Bar -->
+      <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-light-surface-container-low border border-light-outline-variant rounded-md px-5 py-4 flex flex-wrap items-center justify-between gap-gutter-md">
+        <div class="flex items-center gap-3">
+          <button type="button" id="restore-demo-btn" class="inline-flex items-center gap-1.5 text-label-md font-label text-light-on-surface-variant hover:text-light-on-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary rounded-sm px-1 py-0.5">
+            <span class="material-symbols-outlined text-[16px]" aria-hidden="true">refresh</span>
+            <span data-design-text-token="label-md">Restore demo ledger</span>
+          </button>
+          <span class="text-light-outline-variant" aria-hidden="true">·</span>
+          <span data-design-text-token="body-sm" class="text-body-sm text-light-on-surface-variant">
+            Unique <span class="font-mono">FT26</span> references spread across each month
+          </span>
+        </div>
+
+        <div class="flex items-center gap-gutter-sm">
+          <button type="button" id="export-pdf-btn" class="inline-flex items-center gap-2 px-4 py-2 rounded-DEFAULT bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant hover:bg-light-surface-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary transition-colors duration-state-change ease-state-change">
+            <span data-design-text-token="label-md" class="text-label-md font-label">Export PDF</span>
+            <span class="material-symbols-outlined text-[16px]" aria-hidden="true">arrow_forward</span>
+          </button>
+          <button type="button" id="export-excel-btn" class="inline-flex items-center gap-2 px-4 py-2 rounded-DEFAULT bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant hover:bg-light-surface-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary transition-colors duration-state-change ease-state-change">
+            <span data-design-text-token="label-md" class="text-label-md font-label">Export Excel</span>
+            <span class="material-symbols-outlined text-[16px]" aria-hidden="true">arrow_forward</span>
+          </button>
+        </div>
+      </article>
+    </main>
+
+    <!-- Subtle Status Toast -->
+    <div id="toast" hidden role="status" aria-live="polite" class="fixed bottom-6 right-6 left-6 sm:left-auto z-50 bg-light-inverse-surface text-light-inverse-on-surface px-4 py-2.5 rounded-DEFAULT shadow-lg flex items-center gap-2">
+      <span class="material-symbols-outlined text-[18px] text-light-inverse-primary" aria-hidden="true">info</span>
+      <span id="toast-msg" data-design-text-token="body-sm" class="text-body-sm">Updated ledger</span>
+      <button type="button" id="toast-undo" hidden class="ml-2 px-2 py-0.5 rounded-sm text-label-md font-label text-light-inverse-primary hover:bg-light-on-surface/30">Undo</button>
+    </div>
+
+  </div>
+
+  <!-- Printable PDF Export View Overlay -->
+  <div id="pdf-preview-modal" hidden role="dialog" aria-modal="true" aria-labelledby="pdf-preview-title" class="fixed inset-0 z-40 bg-light-surface-container-high/95 overflow-y-auto flex flex-col">
+    <!-- Preview Toolbar (Hidden when printing) -->
+    <div class="no-print sticky top-0 z-10 bg-light-inverse-surface text-light-inverse-on-surface border-b border-light-outline px-6 py-3 flex flex-wrap items-center justify-between gap-4">
+      <div class="flex items-center gap-3">
+        <span class="material-symbols-outlined text-[20px] text-light-inverse-primary" aria-hidden="true">picture_as_pdf</span>
+        <div class="flex flex-col">
+          <h2 id="pdf-preview-title" data-design-text-token="title-md" class="text-title-md font-title text-light-inverse-on-surface">Printable PDF Export View</h2>
+          <span class="text-body-sm text-light-inverse-on-surface/80">A4 Portrait (210 × 297 mm) · long months continue on extra pages</span>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-3">
+        <div class="inline-flex rounded-DEFAULT bg-light-on-surface/20 p-0.5 border border-light-outline-variant/30">
+          <button type="button" id="pdf-scope-range" class="px-3 py-1 rounded-sm text-label-md font-label bg-light-primary text-light-on-primary">Selected Range</button>
+          <button type="button" id="pdf-scope-current" class="px-3 py-1 rounded-sm text-label-md font-label text-light-inverse-on-surface hover:bg-light-on-surface/20">Current Month</button>
+        </div>
+        <span id="pdf-page-count" data-design-text-token="mono-sm" class="px-2.5 py-1 rounded-full bg-light-on-surface/20 font-mono text-mono-sm text-light-inverse-on-surface">6 pages</span>
+        <button type="button" id="download-pdf-btn" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-DEFAULT bg-light-primary text-light-on-primary text-label-md font-label hover:bg-light-primary-container disabled:opacity-60">
+          <span class="material-symbols-outlined text-[16px]" aria-hidden="true">download</span><span>Download PDF</span>
+        </button>
+        <button type="button" id="close-pdf-preview-btn" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-DEFAULT bg-light-surface-container-lowest text-light-on-surface text-label-md font-label hover:bg-light-surface-container">
+          <span class="material-symbols-outlined text-[16px]" aria-hidden="true">close</span>
+          <span>Close</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- A4 Portrait Sheets Stack -->
+    <div id="pdf-pages-container" class="py-8 px-4 flex flex-col gap-6 overflow-x-auto">
+      <!-- Rendered by JS -->
+    </div>
+  </div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html-to-image/1.11.13/html-to-image.min.js"></script>
+  <script>
+{
+const $ = id => document.getElementById(id);
+const E = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const fmt = c => (c / 100).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+const amt = c => c ? fmt(c) : '.00';
+const p2 = n => String(n).padStart(2, '0');
+// amounts are integer cents everywhere, so totals never drift
+const toC = x => { if (typeof x === 'number') return Math.round(Math.abs(x) * 100); const n = parseFloat(String(x ?? '').replace(/[^0-9.\-]/g, '')); return isNaN(n) ? NaN : Math.round(Math.abs(n) * 100); };
+const KEY = 'meridian-ledger-v2';
+const MONTHS = [
+  ['May', '05', 31, 2026], ['June', '06', 30, 2026], ['July', '07', 31, 2026], ['August', '08', 31, 2026],
+  ['September', '09', 30, 2026], ['October', '10', 31, 2026], ['November', '11', 30, 2026], ['December', '12', 31, 2026],
+  ['January', '01', 31, 2027], ['February', '02', 28, 2027], ['March', '03', 31, 2027], ['April', '04', 30, 2027],
+  ['May', '05', 31, 2027], ['June', '06', 30, 2027], ['July', '07', 31, 2027], ['August', '08', 31, 2027],
+  ['September', '09', 30, 2027], ['October', '10', 31, 2027], ['November', '11', 30, 2027], ['December', '12', 31, 2027]
+].map(([name, code, days, year], id) => ({ id, name, code, days, year, short: name.slice(0, 3).toUpperCase() }));
+const DEMO = [
+  ['20 05 2026', 'Inward Telex Payment', 'FT26143YVTMJ', '/ROC/10731126000267///URI/MT103 TRANSFER', 'NATIONAL BANK OF ETHIOPIA', 0, 360000],
+  ['23 05 2026', 'Internet Debit', 'FT261439YFVJ\\BAR', '336', 'Mr Morkata Gemeda Jarso', 500006, 0],
+  ['25 05 2026', 'Pay done via Mobile', 'FT26145Z8W5H\\SNT', 'Pay done via Mobile', 'Beyan Idiris Usman (SANETE PWS)', 0, 100000],
+  ['25 05 2026', '53702221', 'FT26145PH1JM', '53702221', 'EYOHA MEDICINE & MEDICAL SUPPLIES PLC', 0, 58685],
+  ['25 05 2026', 'Internet Debit', 'FT26145PSTNL\\BAR', 'CPV 337', 'YORDANOS NIGATU BAHRU', 11006, 0],
+  ['25 05 2026', 'Pay done via Mobile', 'FT26145N03KH\\AAB', 'Pay done via Mobile', 'MILENA H/SILASSIE TEKA', 0, 52500],
+  ['25 05 2026', 'Internet Debit', 'FT26145SLPT3\\BAR', 'CPV 338', 'Miss Remla Nuredin Temam', 5106, 0],
+  ['26 05 2026', 'Cash deposit', 'FT26146KBSCN\\AGO', 'Branch teller deposit', 'ABRARAW MESELE GETIE', 0, 40000],
+  ['26 05 2026', 'Trans done via Mobile', 'FT26146Y6KPC\\ARF', 'Trans done via Mobile', 'Miss Lidiya Mohammed Adem', 0, 30000],
+  ['26 05 2026', 'Cepha 125 done via Mobile', 'FT261466H20L\\FUR', 'Cepha 125 done via Mobile', 'MAEREG BEKELE TOWER PHARMACEUTICAL', 0, 22800],
+  ['26 05 2026', '26437722', 'FT26146D9YRD', '26437722', 'HASHEL PHARMA PLC', 0, 30555],
+  ['27 05 2026', 'MB Transfer', 'FT261474PJJC\\GML', 'MB Transfer', 'MUSSIE DEREJE MEDI & MEDICAL EQU.WHO', 0, 56400],
+  ['28 05 2026', 'Ibutabmetrisusp settlement', 'FT26148RP9TF\\AZO', 'Ibutabmetrisusp settlement', 'SHALOM TRADING PLC', 0, 105633],
+  ['29 05 2026', 'MB Transfer', 'FT26149R25SG\\SHS', 'MB Transfer', 'Mrs Yrominesh Roba Woticha', 0, 28200],
+  ['29 05 2026', 'Credit done via Mobile', 'FT26149WYF06\\JIM', 'Credit done via Mobile', 'Mr Andualem Tamiru Adugna', 0, 92994],
+  ['30 05 2026', 'Internet Debit', 'FT26150HDLRS\\BAR', 'CPV 339', 'FERES COMMISION BUSSINES ACTIV.PLC', 6246.16, 0],
+  ['31 05 2026', 'Internet Debit', 'FT26150YM253\\BAR', 'CPV 344', 'Mr Tesfaye Assefa Chala', 7006, 0]
+].map(([date, particulars, ref, narrative, party, dr, cr]) => ({ date, particulars, ref, narrative, party, valueDate: date, dr: toC(dr), cr: toC(cr) }));
+const POOLS = {
+  particulars: ['MB Transfer', 'Inward Telex Payment', 'Internet Debit', 'Pay done via Mobile', 'Cash deposit', 'TeleB09XXXX', 'CBETETAA'],
+  narrative: ['Client receipt', 'ATM cash', 'Mobile money', 'Loan disbursement', 'Interbank settlement', 'CPV 336', 'Repayment'],
+  party: ['NATIONAL BANK OF ETHIOPIA', 'SHALOM TRADING PLC', 'HASHEL PHARMA PLC', 'Abebe Bekele', 'Hanna Girma', 'Dawit Alemu', 'Meron Haile']
+};
+const POOL_META = { particulars: 'Particulars', narrative: 'Narrative', party: 'Sender / Receiver' };
+const KEEP = ['tpl-org-name', 'tpl-stmt-title', 'tpl-currency', 'tpl-account-type', 'tpl-tint-balances', 'tpl-show-branch', 'input-customer-name', 'input-branch-name', 'input-city', 'input-account-number'];
+const BR = ['BAR', 'SNT', 'AAB', 'AGO', 'ARF', 'FUR', 'GML', 'AZO', 'SHS', 'JIM'];
+const AN = 'ABCDEFGHJKLMNPQRSTUVWXYZ0123456789';
+const caps = {};
+const getCap = n => caps[n] || (caps[n] = (window.claude?.use ? window.claude.use(n) : Promise.resolve(null)).catch(() => null));
+let S, undo = null, focused = null, scope = 'range', tt;
+
+const mulberry = a => () => { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
+const pick = (a, r) => a[Math.floor(r() * a.length)];
+const rangeList = () => Array.from({ length: S.end - S.start + 1 }, (_, k) => S.start + k);
+
+function toast(msg, o = {}) {
+  $('toast-msg').textContent = msg;
+  $('toast-undo').hidden = !(o.undo && undo);
+  $('toast').hidden = false;
+  clearTimeout(tt);
+  if (!o.sticky) tt = setTimeout(() => { $('toast').hidden = true; }, o.undo ? 6000 : 2800);
+}
+function snap() { undo = JSON.stringify(S); }
+function persist() {
+  S.inputs = Object.fromEntries(KEEP.map(id => [id, $(id).type === 'checkbox' ? $(id).checked : $(id).value]));
+  try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {}
+}
+
+// ---------- maths ----------
+function chain() {
+  const out = {}; let bal = S.opening;
+  for (const m of rangeList()) {
+    const open = bal; let dr = 0, cr = 0;
+    const b = (S.rows[m] || []).map(r => { dr += r.dr; cr += r.cr; bal += r.cr - r.dr; return bal; });
+    out[m] = { open, dr, cr, close: bal, bal: b };
+  }
+  out.close = bal;
+  return out;
+}
+// split `total` cents into k whole-birr parts that add up exactly
+function split(total, k, r) {
+  if (k <= 0) return [];
+  const w = Array.from({ length: k }, () => 0.3 + r() ** 2 * 2.2), s = w.reduce((a, b) => a + b, 0);
+  const out = w.map(x => Math.max(100, Math.round(total * x / s / 100) * 100));
+  const i = out.indexOf(Math.max(...out));
+  out[i] += total - out.reduce((a, b) => a + b, 0);
+  return out;
+}
+function allRefs(skip = []) {
+  const used = new Set();
+  Object.entries(S.rows).forEach(([m, rows]) => { if (!skip.includes(+m)) rows.forEach(x => used.add(String(x.ref).split('\\')[0])); });
+  return used;
+}
+function makeRef(m, day, debit, r, used) {
+  const M = MONTHS[m], doy = Math.round((Date.UTC(M.year, +M.code - 1, day) - Date.UTC(M.year, 0, 0)) / 864e5);
+  let ref;
+  do ref = 'FT26' + p2(doy).padStart(3, '0') + Array.from({ length: 5 }, () => AN[Math.floor(r() * AN.length)]).join('');
+  while (used.has(ref));
+  used.add(ref);
+  const sfx = debit ? 'BAR' : (r() < 0.6 ? pick(BR, r) : '');
+  return sfx ? ref + '\\' + sfx : ref;
+}
+function genMonth(m, net, n, r, used, cpv) {
+  const M = MONTHS[m], clean = a => a.filter(s => s.trim());
+  const parts = clean(S.pools.particulars).filter(s => !/debit/i.test(s)), narr = clean(S.pools.narrative), party = clean(S.pools.party);
+  let nd = n < 2 ? (net < 0 ? 1 : 0) : Math.max(1, Math.round(n * (0.22 + r() * 0.16)));
+  let nc = n - nd;
+  if (n >= 2 && nc < 1) { nc = 1; nd = n - 1; }
+  const act = Math.max(Math.abs(net), n * 4000000);
+  let D, C;
+  if (net >= 0) { D = nd ? Math.round(act * (0.15 + r() * 0.35)) : 0; C = net + D; }
+  else { C = nc ? Math.round(act * (0.15 + r() * 0.35)) : 0; D = C - net; }
+  const types = [...split(C, nc, r).map(v => ['c', v]), ...split(D, nd, r).map(v => ['d', v])];
+  for (let i = types.length - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); [types[i], types[j]] = [types[j], types[i]]; }
+  // shortcut: only the first entry is forced to be a credit; a very low opening balance can still dip below zero mid-month
+  const fc = types.findIndex(t => t[0] === 'c');
+  if (fc > 0) [types[0], types[fc]] = [types[fc], types[0]];
+  const days = types.map(() => 1 + Math.floor(r() * M.days)).sort((a, b) => a - b);
+  return types.map(([t, v], i) => {
+    const d = t === 'd', date = `${p2(days[i])} ${M.code} ${M.year}`;
+    return {
+      date, valueDate: date,
+      particulars: d ? 'Internet Debit' : pick(parts.length ? parts : ['MB Transfer'], r),
+      ref: makeRef(m, days[i], d, r, used),
+      narrative: d ? `CPV ${cpv.n++}` : pick(narr.length ? narr : ['Client receipt'], r),
+      party: pick(party.length ? party : ['NATIONAL BANK OF ETHIOPIA'], r),
+      dr: d ? v : 0, cr: d ? 0 : v
+    };
+  });
+}
+function generate(from, to, open, target, r) {
+  const ms = Array.from({ length: to - from + 1 }, (_, k) => from + k);
+  const used = allRefs(ms), net = target - open;
+  const w = ms.map(() => 0.6 + r() * 0.8), s = w.reduce((a, b) => a + b, 0);
+  const nets = w.map(x => Math.round(net * x / s));
+  nets[nets.length - 1] += net - nets.reduce((a, b) => a + b, 0);
+  const cpv = { n: 340 + Math.floor(r() * 40) };
+  ms.forEach((m, i) => { S.rows[m] = genMonth(m, nets[i], S.per, r, used, cpv); });
+}
+function restoreDemo(withToast) {
+  if (withToast) snap();
+  Object.assign(S, { start: 0, end: 19, active: 0, opening: 192885000, target: 320050000, per: 17, rows: {} });
+  S.rows[0] = DEMO.map(r => ({ ...r }));
+  const mayClose = S.opening + S.rows[0].reduce((a, r) => a + r.cr - r.dr, 0);
+  generate(1, 19, mayClose, S.target, mulberry(2026));
+  syncControls(); renderAll(); persist();
+  if (withToast) toast('Restored demo ledger', { undo: true });
+}
+
+// ---------- statement sheet (one renderer for screen, preview and PDF) ----------
+const COLS = [8.6, 13.1, 10.7, 11.9, 11.9, 8.6, 11.2, 11.3, 12.6];
+const HEADS = ['Date', 'Particulars', 'Reference', 'Narrative', 'Sender/<br>Receiver', 'Value Date', 'Debit', 'Credit', 'Balances'];
+const FIELDS = [['date', 'd'], ['particulars', 'p'], ['ref', 'rf'], ['narrative', 'nr'], ['party', 'pt'], ['valueDate', 'd'], ['dr', 'n'], ['cr', 'n']];
+function vals() {
+  const g = id => $(id).value.trim();
+  return {
+    org: g('tpl-org-name') || 'MICRO-FINANCE TEST LTD', title: g('tpl-stmt-title') || 'Account Statement',
+    cur: g('tpl-currency') || 'ETB', type: g('tpl-account-type') || 'Saving Account',
+    tint: $('tpl-tint-balances').checked, showBr: $('tpl-show-branch').checked,
+    cust: g('input-customer-name'), branch: g('input-branch-name'), city: g('input-city'), acct: g('input-account-number'),
+    logo: S.logo || ''
+  };
+}
+const periodText = () => `From 01 ${MONTHS[S.start].short} ${MONTHS[S.start].year} to ${MONTHS[S.end].days} ${MONTHS[S.end].short} ${MONTHS[S.end].year}`;
+function sheetHTML(m, edit, ch, v) {
+  const c = ch[m], rows = S.rows[m] || [];
+  const cell = (f, cls, txt) => `<td class="${cls}">${edit ? `<span contenteditable="true" spellcheck="false" data-f="${f}">${E(txt)}</span>` : E(txt)}</td>`;
+  const body = rows.map((r, i) => `<tr data-i="${i}">${FIELDS.map(([f, cls]) => cell(f, cls, f === 'dr' ? amt(-r.dr) : f === 'cr' ? amt(r.cr) : r[f])).join('')}<td class="n bal${v.tint ? ' tint' : ''}" data-bal>${fmt(c.bal[i])}</td></tr>`).join('');
+  return `<section class="a4 pdf-page-sheet" data-m="${m}">
+    ${v.logo ? `<div class="lg"><img src="${v.logo}" alt=""></div>` : ''}
+    <div class="org">${E(v.org)}</div>${v.showBr ? `<div class="br">${E(v.branch)}</div>` : ''}<hr>
+    <div class="ttl">${E(v.title)}</div>
+    <div class="who">${E(v.acct)}<br>${E(v.cust)}<br>${E(v.branch)}<br>${E(v.city)}</div>
+    <div class="per">Statement of Transactions For the period <span>${periodText()}</span></div>
+    <div class="acct"><b>Account :</b><span>${E(v.acct)}</span><span class="nm">${E(v.cust)}</span><b>Currency :</b><span>${E(v.cur)}</span><i></i><b>Account Type :</b><span>${E(v.type)}</span><i></i></div>
+    <table><colgroup>${COLS.map(w => `<col style="width:${w}%">`).join('')}</colgroup>
+      <thead><tr>${HEADS.map(h => `<th>${h}</th>`).join('')}</tr></thead>
+      <tbody>${body}</tbody>
+      <tfoot><tr><td colspan="6" class="cf">Balance C/F</td><td class="n" data-fd>${fmt(-c.dr)}</td><td class="n" data-fc>${fmt(c.cr)}</td><td class="n" data-fb>${fmt(c.close)}</td></tr></tfoot>
+    </table></section>`;
+}
+
+// ---------- rendering ----------
+function renderTabs() {
+  $('month-tablist').innerHTML = rangeList().map(m => {
+    const M = MONTHS[m], on = m === S.active;
+    return `<button type="button" role="tab" data-m="${m}" aria-selected="${on}" tabindex="${on ? 0 : -1}" class="inline-flex items-baseline gap-1.5 px-4 py-2.5 border-b-2 ${on ? 'border-light-primary text-light-primary' : 'border-transparent text-light-on-surface-variant hover:text-light-on-surface'} font-label whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary"><span class="text-label-lg">${M.name}</span><span class="font-mono text-mono-sm">${M.code}</span></button>`;
+  }).join('');
+}
+function renderSheet() {
+  const ch = chain();
+  $('sheet-host').innerHTML = sheetHTML(S.active, true, ch, vals());
+  $('pool-quickpick-bar').hidden = true;
+  focused = null;
+  filter(); recompute(ch);
+}
+function renderAll() { renderTabs(); renderSheet(); renderSeedPools(); syncSheetImage(); }
+function recompute(ch = chain()) {
+  const c = ch[S.active], host = $('sheet-host'), M = MONTHS[S.active];
+  host.querySelectorAll('[data-bal]').forEach((td, i) => { td.textContent = fmt(c.bal[i]); });
+  const set = (sel, v) => { const el = host.querySelector(sel); if (el) el.textContent = v; };
+  set('[data-fd]', fmt(-c.dr)); set('[data-fc]', fmt(c.cr)); set('[data-fb]', fmt(c.close));
+  $('kpi-open').textContent = fmt(c.open);
+  $('kpi-cr').textContent = fmt(c.cr);
+  $('kpi-dr').textContent = fmt(-c.dr);
+  $('kpi-close').textContent = fmt(c.close);
+  const vr = ch.close - S.target, ok = vr === 0;
+  $('kpi-var-label').textContent = `${MONTHS[S.end].short} close vs target`;
+  $('kpi-var').textContent = ok ? 'Reconciled' : (vr > 0 ? '+' : '') + fmt(vr);
+  $('kpi-var').className = `font-mono text-title-md font-semibold tabular-nums ${ok ? 'text-success' : 'text-light-error'}`;
+  $('pill-open').textContent = fmt(S.opening);
+  $('pill-month').textContent = MONTHS[S.end].name.slice(0, 3);
+  $('pill-target').textContent = fmt(S.target);
+  $('recon-icon').textContent = ok ? 'check_circle' : 'error';
+  $('recon-icon').className = `material-symbols-outlined text-[18px] shrink-0 ${ok ? 'text-success' : 'text-light-error'}`;
+  $('recon-text').textContent = ok ? 'Closing matches target' : `Off target by ${fmt(Math.abs(vr))}`;
+  $('recon-text').className = `text-body-sm ${ok ? 'text-success' : 'text-light-error'}`;
+}
+function filter() {
+  const q = $('search-input').value.trim().toLowerCase(), rows = S.rows[S.active] || [];
+  let n = 0;
+  $('sheet-host').querySelectorAll('tbody tr').forEach(tr => {
+    const r = rows[+tr.dataset.i];
+    const hit = !q || `${r.particulars} ${r.ref} ${r.narrative} ${r.party} ${r.date}`.toLowerCase().includes(q);
+    tr.style.display = hit ? '' : 'none';
+    if (hit) n++;
+  });
+  $('entry-count').textContent = `${n} ${n === 1 ? 'entry' : 'entries'}`;
+}
+function syncControls() {
+  $('start-month').value = S.start; $('end-month').value = S.end;
+  $('days-slider').value = S.per; $('days-value').textContent = S.per;
+  $('input-opening-balance').value = fmt(S.opening);
+  $('input-closing-balance').value = fmt(S.target);
+}
+
+// ---------- seed pools ----------
+function renderSeedPools() {
+  Object.keys(POOL_META).forEach(key => {
+    $(`pool-list-${key}`).innerHTML = S.pools[key].map((v, i) => `<div class="flex items-center gap-1"><input type="text" value="${E(v)}" data-pool="${key}" data-idx="${i}" aria-label="${POOL_META[key]} item ${i + 1}" class="flex-1 min-w-0 rounded-DEFAULT border-light-outline-variant bg-light-surface-container-lowest text-body-sm text-light-on-surface py-1 px-2 focus:border-light-primary focus:ring-light-primary"><button type="button" data-del-pool="${key}" data-idx="${i}" aria-label="Remove ${E(v)}" class="inline-flex items-center justify-center w-6 h-6 rounded-sm text-light-on-surface-variant hover:text-light-error hover:bg-light-surface-container shrink-0"><span class="material-symbols-outlined text-[16px]" aria-hidden="true">close</span></button></div>`).join('');
+  });
+}
+$('seed-drawer').addEventListener('input', e => {
+  const k = e.target.dataset.pool;
+  if (k) { S.pools[k][+e.target.dataset.idx] = e.target.value; persist(); }
+});
+$('seed-drawer').addEventListener('click', e => {
+  const del = e.target.closest('[data-del-pool]'), add = e.target.closest('[data-add-pool]'), app = e.target.closest('[data-apply-pool]');
+  if (del) { S.pools[del.dataset.delPool].splice(+del.dataset.idx, 1); renderSeedPools(); persist(); }
+  if (add) {
+    const k = add.dataset.addPool, inp = $(`add-pool-${k}`), v = inp.value.trim();
+    if (!v) return;
+    S.pools[k].push(v); inp.value = ''; renderSeedPools(); persist();
+    toast(`Added "${v}" to ${POOL_META[k]} pool`);
+  }
+  if (app) {
+    const k = app.dataset.applyPool, items = S.pools[k].filter(s => s.trim());
+    if (!items.length) return toast(`Add at least one item to ${POOL_META[k]} pool`);
+    snap();
+    (S.rows[S.active] || []).forEach((r, i) => { r[k] = items[i % items.length]; });
+    renderSheet(); persist();
+    toast(`Applied ${POOL_META[k]} pool to ${MONTHS[S.active].name}`, { undo: true });
+  }
+});
+Object.keys(POOL_META).forEach(k => $(`add-pool-${k}`).addEventListener('keydown', e => {
+  if (e.key === 'Enter') { e.preventDefault(); document.querySelector(`[data-add-pool="${k}"]`).click(); }
+}));
+
+// ---------- inline editing ----------
+const host = $('sheet-host');
+host.addEventListener('focusin', e => {
+  const sp = e.target.closest('[data-f]');
+  if (!sp) return;
+  focused = { m: S.active, i: +sp.closest('tr').dataset.i, f: sp.dataset.f };
+  const items = S.pools[focused.f] || [];
+  $('pool-quickpick-label').textContent = items.length ? `${POOL_META[focused.f]} pool:` : `Row ${focused.i + 1}:`;
+  $('pool-quickpick-chips').innerHTML = items.map((it, j) => `<button type="button" data-chip="${j}" class="px-2 py-0.5 rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-body-sm text-light-on-surface hover:border-light-primary hover:text-light-primary">${E(it)}</button>`).join('');
+  $('pool-quickpick-bar').hidden = false;
+});
+host.addEventListener('focusout', e => {
+  const sp = e.target.closest('[data-f]');
+  if (!sp) return;
+  const row = (S.rows[S.active] || [])[+sp.closest('tr').dataset.i], f = sp.dataset.f, raw = sp.textContent.trim();
+  if (!row) return;
+  if (f === 'dr' || f === 'cr') {
+    let c = toC(raw); if (isNaN(c)) c = 0;
+    row[f] = c; sp.textContent = f === 'dr' ? amt(-c) : amt(c);
+  } else row[f] = raw;
+  persist(); recompute();
+});
+host.addEventListener('keydown', e => {
+  if (e.key === 'Enter' && e.target.closest('[data-f]')) { e.preventDefault(); e.target.blur(); }
+});
+$('pool-quickpick-chips').addEventListener('click', e => {
+  const b = e.target.closest('[data-chip]');
+  if (!b || !focused) return;
+  const row = S.rows[focused.m][focused.i];
+  row[focused.f] = S.pools[focused.f][+b.dataset.chip];
+  renderSheet(); persist();
+});
+$('delete-row-btn').addEventListener('click', () => {
+  if (!focused) return;
+  snap();
+  const [r] = S.rows[focused.m].splice(focused.i, 1);
+  renderSheet(); persist();
+  toast(`Deleted entry ${r.ref}`, { undo: true });
+});
+$('add-row-btn').addEventListener('click', () => {
+  snap();
+  const M = MONTHS[S.active], rows = S.rows[S.active] || (S.rows[S.active] = []);
+  const date = rows.at(-1)?.date || `01 ${M.code} ${M.year}`;
+  rows.push({ date, valueDate: date, particulars: '', ref: makeRef(S.active, +date.slice(0, 2) || 1, false, Math.random, allRefs()), narrative: '', party: '', dr: 0, cr: 0 });
+  $('search-input').value = '';
+  renderSheet(); persist();
+  host.querySelector(`tr[data-i="${rows.length - 1}"] [data-f="particulars"]`)?.focus();
+  toast('Entry added: type an amount in Debit or Credit', { undo: true });
+});
+$('balance-btn').addEventListener('click', () => {
+  const d = S.target - chain().close;
+  if (!d) return toast('Already reconciled to target');
+  const rows = S.rows[S.end] || [];
+  const big = k => rows.reduce((b, r) => r[k] > (b?.[k] || 0) ? r : b, null);
+  let r;
+  if (d > 0) { r = big('cr'); if (r) { snap(); r.cr += d; } else if ((r = big('dr')) && r.dr > d) { snap(); r.dr -= d; } else r = null; }
+  else { r = big('dr'); if (r) { snap(); r.dr -= d; } else if ((r = big('cr')) && r.cr > -d) { snap(); r.cr += d; } else r = null; }
+  if (!r) return toast(`${MONTHS[S.end].name} has no entry that can absorb ${fmt(d)}`);
+  S.active = S.end; renderAll(); persist();
+  toast(`Adjusted ${r.ref} by ${fmt(d)}; closing now matches target`, { undo: true });
+});
+
+// ---------- controls ----------
+$('month-tablist').addEventListener('click', e => {
+  const b = e.target.closest('[data-m]');
+  if (b) { S.active = +b.dataset.m; renderAll(); persist(); }
+});
+$('month-tablist').addEventListener('keydown', e => {
+  const ms = rangeList(), i = ms.indexOf(S.active), j = e.key === 'ArrowRight' ? i + 1 : e.key === 'ArrowLeft' ? i - 1 : -9;
+  if (ms[j] === undefined) return;
+  S.active = ms[j]; renderAll(); persist();
+  $('month-tablist').querySelector('[aria-selected="true"]')?.focus();
+});
+const onRange = () => {
+  let s = +$('start-month').value, e = +$('end-month').value;
+  if (e < s) { e = s; $('end-month').value = e; }
+  S.start = s; S.end = e;
+  rangeList().forEach(m => { S.rows[m] ||= []; });
+  if (S.active < s || S.active > e) S.active = s;
+  renderAll(); persist();
+  toast('Period changed: press Generate Ledger to rebalance it');
+};
+$('start-month').addEventListener('change', onRange);
+$('end-month').addEventListener('change', onRange);
+$('days-slider').addEventListener('input', e => { S.per = +e.target.value; $('days-value').textContent = S.per; persist(); });
+const moneyInput = (id, key, msg) => $(id).addEventListener('change', e => {
+  const v = toC(e.target.value);
+  if (isNaN(v)) { e.target.value = fmt(S[key]); return toast('Enter an amount like 1,928,850.00'); }
+  S[key] = v; e.target.value = fmt(v);
+  recompute(); persist(); toast(msg);
+});
+moneyInput('input-opening-balance', 'opening', 'Opening changed: running balances updated');
+moneyInput('input-closing-balance', 'target', 'Target set: Generate or Balance to target to reconcile');
+$('search-input').addEventListener('input', filter);
+KEEP.forEach(id => $(id).addEventListener(/^tpl-(tint|show)/.test(id) ? 'change' : 'input', () => { renderSheet(); if (!$('pdf-preview-modal').hidden) renderPdf(); persist(); }));
+
+// ---------- sheet image (letterhead, applied to every monthly statement sheet) ----------
+function syncSheetImage() {
+  const has = !!S.logo;
+  $('sheet-image-chip').hidden = !has;
+  if (has) $('sheet-image-thumb').src = S.logo;
+  $('upload-sheet-image-label').textContent = has ? 'Replace Image' : 'Upload Image';
+}
+async function insertSheetImage(file) {
+  if (!/^image\//.test(file.type) && !/\.(jpe?g|png|webp|gif|svg)$/i.test(file.name)) return toast('Choose an image file: PNG, JPG, WebP or GIF');
+  try {
+    let url = null;
+    try {
+      const bmp = await createImageBitmap(file);
+      const k = Math.min(1, 480 / Math.max(bmp.width, bmp.height));
+      const cv = document.createElement('canvas');
+      cv.width = Math.max(1, Math.round(bmp.width * k)); cv.height = Math.max(1, Math.round(bmp.height * k));
+      const cx = cv.getContext('2d'), keepAlpha = /image\/(png|webp|svg)/i.test(file.type);
+      if (!keepAlpha) { cx.fillStyle = '#ffffff'; cx.fillRect(0, 0, cv.width, cv.height); }
+      cx.drawImage(bmp, 0, 0, cv.width, cv.height);
+      url = cv.toDataURL(keepAlpha ? 'image/png' : 'image/jpeg', 0.9);
+    } catch (e) {}
+    if (!url) {
+      if (file.size > 500000) return toast('That image could not be resized: use one under 500 KB');
+      url = await new Promise(res => { const r = new FileReader(); r.onload = () => res(r.result); r.onerror = () => res(null); r.readAsDataURL(file); });
+      if (!url) return toast('Could not read that image');
+    }
+    snap(); S.logo = url;
+    renderAll(); persist();
+    if (!$('pdf-preview-modal').hidden) renderPdf();
+    toast('Image inserted: it now appears on every monthly statement sheet', { undo: true });
+  } catch (e) { toast(`Could not read that image: ${e?.message || e}`); }
+}
+$('upload-sheet-image-btn').addEventListener('click', () => $('sheet-image-file').click());
+$('sheet-image-file').addEventListener('change', e => {
+  const f = e.target.files[0];
+  e.target.value = '';
+  if (f) insertSheetImage(f);
+});
+$('remove-sheet-image-btn').addEventListener('click', () => {
+  if (!S.logo) return;
+  snap(); S.logo = '';
+  renderAll(); persist();
+  if (!$('pdf-preview-modal').hidden) renderPdf();
+  toast('Image removed from all monthly statement sheets', { undo: true });
+});
+
+$('generate-ledger-btn').addEventListener('click', () => {
+  ['input-opening-balance', 'input-closing-balance'].forEach(id => $(id).dispatchEvent(new Event('change')));
+  snap();
+  rangeList().forEach(m => { S.rows[m] = []; });
+  generate(S.start, S.end, S.opening, S.target, mulberry(Date.now() >>> 0));
+  $('search-input').value = '';
+  renderAll(); persist();
+  toast(`Generated ${S.per * rangeList().length} entries: ${MONTHS[S.start].name} to ${MONTHS[S.end].name} closes on target`, { undo: true });
+});
+const restore = () => restoreDemo(true);
+$('restore-demo-btn').addEventListener('click', restore);
+$('restore-demo-top-btn').addEventListener('click', restore);
+$('toast-undo').addEventListener('click', () => {
+  if (!undo) return;
+  S = JSON.parse(undo); undo = null;
+  syncControls(); renderAll(); persist();
+  toast('Undone');
+});
+const drawer = (btn, panel, close) => {
+  $(btn).addEventListener('click', () => { const open = $(panel).hidden; $(panel).hidden = !open; $(btn).setAttribute('aria-expanded', String(open)); });
+  $(close).addEventListener('click', () => { $(panel).hidden = true; $(btn).setAttribute('aria-expanded', 'false'); });
+};
+drawer('toggle-template-btn', 'template-drawer', 'close-template-btn');
+drawer('toggle-seed-btn', 'seed-drawer', 'close-seed-btn');
+
+// ---------- files ----------
+const fileName = ext => `Ledger ${MONTHS[S.start].short}-${MONTHS[S.end].short} ${MONTHS[S.end].year}.${ext}`;
+async function saveFile(name, data) {
+  const dl = await getCap('downloads');
+  if (!dl) {
+    // standard browser fallback: offer the blob as a client-side download
+    const url = URL.createObjectURL(data instanceof Blob ? data : new Blob([data]));
+    const a = Object.assign(document.createElement('a'), { href: url, download: name });
+    document.body.append(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 4000);
+    return toast(`Saved ${name}`);
+  }
+  try { await dl.save({ filename: name, data }); toast(`Saved ${name}`); }
+  catch (e) {
+    if (e?.code === 'declined') toast('Download cancelled');
+    else if (e?.code === 'host_unavailable') toast('This app cannot save files: open the page in a browser');
+    else toast(`Could not save: ${e?.message || e?.code || e}`);
+  }
+}
+function exportXlsx() {
+  if (!window.XLSX) return toast('Spreadsheet engine is still loading: try again');
+  const ch = chain(), v = vals(), wb = XLSX.utils.book_new(), NF = '#,##0.00';
+  const sum = [['Month', 'Balance B/F', 'Debits', 'Credits', 'Balance C/F']];
+  rangeList().forEach(m => {
+    const M = MONTHS[m], c = ch[m], rows = S.rows[m] || [];
+    const aoa = [[v.org], [v.showBr ? v.branch : ''], [v.title], [], ['Account :', v.acct, '', '', v.cust], ['Currency :', v.cur], ['Account Type :', v.type],
+      [`Statement of Transactions For the period ${periodText()}`], [],
+      ['Date', 'Particulars', 'Reference', 'Narrative', 'Sender/Receiver', 'Value Date', 'Debit', 'Credit', 'Balances'],
+      ['Balance B/F', '', '', '', '', '', '', '', c.open / 100]];
+    rows.forEach(r => aoa.push([r.date, r.particulars, r.ref, r.narrative, r.party, r.valueDate, -r.dr / 100, r.cr / 100, 0]));
+    aoa.push(['Balance C/F', '', '', '', '', '', 0, 0, 0]);
+    const ws = XLSX.utils.aoa_to_sheet(aoa), h = 11, F = h + rows.length + 1;
+    // real formulas, so the workbook keeps calculating after edits in Excel
+    rows.forEach((r, i) => { const R = h + 1 + i; ws['I' + R] = { t: 'n', v: c.bal[i] / 100, f: `I${R - 1}+G${R}+H${R}` }; });
+    ws['G' + F] = { t: 'n', v: -c.dr / 100, f: rows.length ? `SUM(G${h + 1}:G${F - 1})` : '0' };
+    ws['H' + F] = { t: 'n', v: c.cr / 100, f: rows.length ? `SUM(H${h + 1}:H${F - 1})` : '0' };
+    ws['I' + F] = { t: 'n', v: c.close / 100, f: `I${F - 1}` };
+    for (let R = h; R <= F; R++) ['G', 'H', 'I'].forEach(C => { if (ws[C + R]?.t === 'n') ws[C + R].z = NF; });
+    ws['!cols'] = [12, 24, 20, 24, 32, 12, 15, 15, 17].map(wch => ({ wch }));
+    XLSX.utils.book_append_sheet(wb, ws, `${M.name} ${M.year}`);
+    sum.push([`${M.name} ${M.year}`, c.open / 100, -c.dr / 100, c.cr / 100, c.close / 100]);
+  });
+  sum.push([], ['Target closing', '', '', '', S.target / 100], ['Variance', '', '', '', (ch.close - S.target) / 100]);
+  const ws = XLSX.utils.aoa_to_sheet(sum), last = sum.length - 3;
+  for (let R = 2; R <= last; R++) {
+    ws['E' + R].f = `B${R}+C${R}+D${R}`;
+    if (R > 2) ws['B' + R].f = `E${R - 1}`;
+  }
+  ws['E' + (last + 3)].f = `E${last}-E${last + 2}`;
+  Object.keys(ws).forEach(k => { if (ws[k]?.t === 'n') ws[k].z = NF; });
+  ws['!cols'] = [18, 17, 17, 17, 17].map(wch => ({ wch }));
+  XLSX.utils.book_append_sheet(wb, ws, 'Summary');
+  wb.SheetNames.unshift(wb.SheetNames.pop());
+  saveFile(fileName('xlsx'), new Blob([XLSX.write(wb, { bookType: 'xlsx', type: 'array' })]));
+}
+$('export-excel-btn').addEventListener('click', exportXlsx);
+$('export-workbook-btn').addEventListener('click', exportXlsx);
+
+// ---------- import: CSV / XLSX / statement photo ----------
+function normDate(x) {
+  if (x instanceof Date) return `${p2(x.getDate())} ${p2(x.getMonth() + 1)} ${x.getFullYear()}`;
+  if (typeof x === 'number' && window.XLSX) { const d = XLSX.SSF.parse_date_code(x); if (d) return `${p2(d.d)} ${p2(d.m)} ${d.y}`; }
+  const m = String(x ?? '').match(/(\d{1,2})\D+(\d{1,2})\D+(\d{4})/);
+  return m ? `${p2(m[1])} ${p2(m[2])} ${m[3]}` : '';
+}
+const monthOf = d => { const mm = +d.slice(3, 5), y = +d.slice(6); const hit = MONTHS.find(M => M.year === y && M.code === p2(mm)); return hit ? hit.id : S.active; };
+function applyImport(list, meta, src) {
+  if (!list.length) return toast(`No ledger rows found in ${src}`);
+  snap();
+  const got = {};
+  list.forEach(x => { (got[monthOf(x.row.date)] ||= []).push(x); });
+  const ms = Object.keys(got).map(Number), lo = Math.min(...ms), hi = Math.max(...ms);
+  const used = allRefs(ms);
+  ms.forEach(m => { S.rows[m] = got[m].map(x => { if (!x.row.ref) x.row.ref = makeRef(m, +x.row.date.slice(0, 2) || 1, x.row.dr > 0, Math.random, used); return x.row; }); });
+  S.start = Math.min(S.start, lo); S.end = Math.max(S.end, hi);
+  rangeList().forEach(m => { S.rows[m] ||= []; });
+  const f = got[lo][0];
+  if (lo === S.start && f.bal != null) S.opening = f.bal - f.row.cr + f.row.dr;
+  Object.entries(meta || {}).forEach(([id, v]) => { if (v) $(id).value = v; });
+  S.active = lo;
+  syncControls(); renderAll(); persist();
+  const ch = chain();
+  let bad = 0;
+  ms.forEach(m => got[m].forEach((x, i) => { if (x.bal != null && x.bal !== ch[m].bal[i]) bad++; }));
+  toast(`Imported ${list.length} entries from ${src}${bad ? `. ${bad} balances differ from the source: check those amounts` : '. Balances check out'}`, { undo: true });
+}
+async function importSheet(file) {
+  if (!window.XLSX) return toast('Spreadsheet engine is still loading: try again');
+  try {
+    const wb = XLSX.read(await file.arrayBuffer(), { cellDates: true }), list = [];
+    for (const name of wb.SheetNames) {
+      const aoa = XLSX.utils.sheet_to_json(wb.Sheets[name], { header: 1, raw: true, defval: '' });
+      const hi = aoa.findIndex(r => r.some(x => /^date$/i.test(String(x).trim())) && r.some(x => /debit/i.test(String(x))));
+      if (hi < 0) continue;
+      const H = aoa[hi].map(x => String(x).toLowerCase().trim()), col = re => H.findIndex(h => re.test(h));
+      const ci = { date: col(/^date$/), particulars: col(/particular/), ref: col(/ref/), narrative: col(/narrat/), party: col(/sender|receiver|party/), valueDate: col(/value/), dr: col(/debit/), cr: col(/credit/), bal: col(/balance/) };
+      for (const r of aoa.slice(hi + 1)) {
+        if (/balance c\/f/i.test(String(r[0]))) break;
+        const date = normDate(r[ci.date]);
+        if (!date) continue;
+        const g = k => ci[k] < 0 ? '' : String(r[ci[k]] ?? '').trim(), c = k => { const v = ci[k] < 0 ? 0 : toC(r[ci[k]]); return isNaN(v) ? 0 : v; };
+        const b = ci.bal < 0 || r[ci.bal] === '' ? null : toC(r[ci.bal]);
+        list.push({ row: { date, particulars: g('particulars'), ref: g('ref'), narrative: g('narrative'), party: g('party'), valueDate: normDate(r[ci.valueDate]) || date, dr: c('dr'), cr: c('cr') }, bal: b == null || isNaN(b) ? null : (String(r[ci.bal]).trim().startsWith('-') || r[ci.bal] < 0 ? -b : b) });
+      }
+    }
+    applyImport(list, null, file.name);
+  } catch (e) { toast(`Could not read ${file.name}: ${e.message || e}`); }
+}
+// big photos are cut into overlapping slices so small print survives Claude's ~1.2 MP downsizing
+async function slices(file, max) {
+  const bmp = await createImageBitmap(file), { width: w, height: h } = bmp;
+  const n = Math.min(max || 1, 3, Math.ceil(w * h / 1.2e6));
+  if (n < 2) return [file];
+  const sh = Math.ceil(h / n), ov = Math.round(h * 0.04), out = [];
+  for (let i = 0; i < n; i++) {
+    const y0 = Math.max(0, i * sh - ov), y1 = Math.min(h, (i + 1) * sh + ov), cv = document.createElement('canvas');
+    cv.width = w; cv.height = y1 - y0;
+    cv.getContext('2d').drawImage(bmp, 0, -y0);
+    out.push(await new Promise(res => cv.toBlob(res, 'image/jpeg', 0.92)));
+  }
+  return out;
+}
+async function scanImage(file) {
+  const sample = await getCap('sample');
+  const lim = sample && await sample.limits().catch(() => null);
+  if (!lim?.images) {
+    // no AI reader outside Claude: insert the photo into the statement sheets locally instead
+    await insertSheetImage(file);
+    return toast('Photo inserted into all statement sheets. AI entry extraction from photos needs Claude.', { undo: true });
+  }
+  toast('Reading the statement photo. This can take a minute…', { sticky: true });
+  let imgs = [file];
+  try { imgs = await slices(file, lim.images.maxCount); } catch (e) {}
+  const prompt = `${imgs.length > 1 ? `These ${imgs.length} images are consecutive horizontal slices, top to bottom, of ONE photographed bank account statement page. The slices overlap a little, so a table row can show in two slices: list each row only once.` : 'This image is a photographed bank account statement page.'}
+Transcribe it exactly. Reply with only one JSON object:
+{"institution":string|null,"branch":string|null,"title":string|null,"account":string|null,"customer":string|null,"city":string|null,"currency":string|null,"accountType":string|null,
+"rows":[{"date":"DD MM YYYY","particulars":string,"reference":string,"narrative":string,"party":string,"valueDate":"DD MM YYYY","debit":number,"credit":number,"balance":number|null}]}
+Rules: one entry per table row, top to bottom. Skip header rows and the Balance C/F or B/F lines. Text wrapped over several lines inside a cell: join references with no spaces (e.g. "FT26143YVTMJ") and keep the backslash suffix (e.g. "FT261439YFVJ\\BAR"); join other text with single spaces. Numbers without thousands commas; debit as a positive number, 0 when the cell shows ".00"; credit 0 when ".00". "customer" is the account holder's full name. Use null for anything not visible.`;
+  try {
+    const res = await sample.json(prompt, { images: imgs });
+    const list = (Array.isArray(res?.rows) ? res.rows : []).map(r => {
+      const date = normDate(r.date), n = k => { const v = toC(r[k]); return isNaN(v) ? 0 : v; };
+      const b = r.balance == null ? null : toC(r.balance);
+      return { row: { date, particulars: String(r.particulars ?? ''), ref: String(r.reference ?? ''), narrative: String(r.narrative ?? ''), party: String(r.party ?? ''), valueDate: normDate(r.valueDate) || date, dr: n('debit'), cr: n('credit') }, bal: b == null || isNaN(b) ? null : (Number(r.balance) < 0 ? -b : b) };
+    }).filter(x => x.row.date);
+    applyImport(list, {
+      'tpl-org-name': res.institution, 'tpl-stmt-title': res.title, 'tpl-currency': res.currency, 'tpl-account-type': res.accountType,
+      'input-branch-name': res.branch, 'input-account-number': res.account, 'input-customer-name': res.customer, 'input-city': res.city
+    }, 'the photo');
+  } catch (e) {
+    const msg = { not_granted: 'Claude access was not allowed for this page', rate_limited: 'Too many requests: try again in a minute', image_rejected: 'That image could not be read: try a JPEG or PNG', invalid_json: 'Could not read a table from that photo: try a straighter, sharper shot', refused: 'Claude could not read that image' }[e?.code];
+    toast(msg || `Photo import failed: ${e?.message || e?.code || e}`);
+  }
+}
+$('import-btn').addEventListener('click', () => $('import-file').click());
+$('import-file').addEventListener('change', e => {
+  const f = e.target.files[0];
+  e.target.value = '';
+  if (!f) return;
+  if (/^image\//.test(f.type) || /\.(jpe?g|png|webp|gif)$/i.test(f.name)) scanImage(f);
+  else importSheet(f);
+});
+
+// ---------- PDF ----------
+function paginate(sheet) {
+  let cur = sheet;
+  while (cur.scrollHeight > 1124) {
+    const t = cur.querySelector('table'), tb = t.tBodies[0];
+    if (tb.rows.length < 2) break;
+    const nx = document.createElement('section'), nt = t.cloneNode(false), nb = document.createElement('tbody');
+    nx.className = 'a4 pdf-page-sheet';
+    nt.append(t.querySelector('colgroup').cloneNode(true), t.tHead.cloneNode(true), nb);
+    const tf = t.tFoot; if (tf) nt.append(tf);
+    while (cur.scrollHeight > 1124 && tb.rows.length > 1) nb.prepend(tb.lastElementChild);
+    if (!nb.children.length) nb.prepend(tb.lastElementChild);
+    nx.append(nt); cur.after(nx);
+    cur = nx;
+  }
+}
+let pdfReady = Promise.resolve();
+async function renderPdf() {
+  const run = (async () => {
+  const ch = chain(), v = vals(), box = $('pdf-pages-container');
+  box.innerHTML = (scope === 'current' ? [S.active] : rangeList()).map(m => sheetHTML(m, false, ch, v)).join('');
+  const on = 'px-3 py-1 rounded-sm text-label-md font-label bg-light-primary text-light-on-primary', off = 'px-3 py-1 rounded-sm text-label-md font-label text-light-inverse-on-surface hover:bg-light-on-surface/20';
+  $('pdf-scope-range').className = scope === 'range' ? on : off;
+  $('pdf-scope-current').className = scope === 'current' ? on : off;
+  await document.fonts.ready;
+  [...box.children].forEach(paginate);
+  box.querySelectorAll('.a4').forEach(s => s.classList.add('fix'));
+  const n = box.children.length;
+  $('pdf-page-count').textContent = `${n} ${n === 1 ? 'page' : 'pages'}`;
+  })();
+  pdfReady = run;
+  return run;
+}
+const openPdf = () => { $('pdf-preview-modal').hidden = false; document.body.classList.add('pdf-preview-open'); renderPdf(); };
+$('export-pdf-btn').addEventListener('click', openPdf);
+$('open-pdf-preview-top-btn').addEventListener('click', openPdf);
+$('close-pdf-preview-btn').addEventListener('click', () => { $('pdf-preview-modal').hidden = true; document.body.classList.remove('pdf-preview-open'); });
+$('pdf-scope-range').addEventListener('click', () => { scope = 'range'; renderPdf(); });
+$('pdf-scope-current').addEventListener('click', () => { scope = 'current'; renderPdf(); });
+// html2canvas clones the document into an iframe, which Chrome blocks on file:// pages
+// (opaque "null" origin). html-to-image renders via SVG foreignObject with no iframe, so
+// file:// prefers it; either engine falls back to the other automatically on failure.
+async function renderPageCanvas(p) {
+  const h2c = window.html2canvas ? () => window.html2canvas(p, { scale: 2, backgroundColor: '#ffffff', logging: false }) : null;
+  const h2i = window.htmlToImage ? () => window.htmlToImage.toCanvas(p, { pixelRatio: 2, backgroundColor: '#ffffff' }) : null;
+  let last;
+  for (const run of location.protocol === 'file:' ? [h2i, h2c] : [h2c, h2i]) {
+    if (!run) continue;
+    try { return await run(); } catch (e) { last = e; }
+  }
+  throw last || new Error('no PDF renderer available');
+}
+$('download-pdf-btn').addEventListener('click', async e => {
+  const btn = e.currentTarget;
+  if (!window.jspdf || (!window.html2canvas && !window.htmlToImage)) return toast('PDF engine is still loading: try again');
+  await pdfReady;
+  btn.disabled = true;
+  toast('Building the A4 PDF…', { sticky: true });
+  try {
+    const pdf = new window.jspdf.jsPDF({ unit: 'mm', format: 'a4', orientation: 'portrait' });
+    const pages = [...$('pdf-pages-container').children];
+    for (const [i, p] of pages.entries()) {
+      const cv = await renderPageCanvas(p);
+      if (i) pdf.addPage();
+      pdf.addImage(cv.toDataURL('image/jpeg', 0.93), 'JPEG', 0, 0, 210, 297);
+    }
+    await saveFile(fileName('pdf'), pdf.output('blob'));
+  } catch (err) { toast(`PDF export failed: ${err?.message || err}`); }
+  finally { btn.disabled = false; }
+});
+
+// ---------- start ----------
+try { S = JSON.parse(localStorage.getItem(KEY)); } catch (e) {}
+if (S?.rows && S.pools) {
+  Object.entries(S.inputs || {}).forEach(([id, v]) => { if ($(id)) $(id)[typeof v === 'boolean' ? 'checked' : 'value'] = v; });
+  syncControls(); renderAll();
+} else {
+  S = { pools: structuredClone(POOLS) };
+  restoreDemo(false);
+}
+getCap('downloads');
+}
+  </script>
+</body></html>
